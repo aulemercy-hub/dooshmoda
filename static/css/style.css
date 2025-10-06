@@ -1,0 +1,23 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    margin-bottom: 0;
+}
+
+.hero {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.hero h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+.hero p.lead {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+  

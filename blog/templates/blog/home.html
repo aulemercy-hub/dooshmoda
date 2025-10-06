@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %} DOOSH TOTES {% endblock %}
+
+<!-- Hero section -->
+{% block hero %}
+<section class="hero d-flex align-items-center" style="background-color:#c8a97e; height:100vh; p-0;">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+      
+      <!-- Left: Text Content -->
+      <div class="col-md-6 text-white">
+        <p class="text-uppercase small">Featured</p>
+        <h1 class="display-4 fw-bold">{{ featured_post.title }}</h1>
+        <p class="lead">{{ featured_post.content|truncatewords:20 }}</p>
+        <a href="{% url 'post_detail' featured_post.slug %}" class="btn btn-outline-light btn-lg mt-3">Read →</a>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-md-6 d-flex justify-content-center">
+        {% if featured_post.image %}
+          <img src="{{ featured_post.image.url }}" alt="{{ featured_post.title }}" class="img-fluid" style="max-height:80vh; object-fit:cover;">
+        {% else %}
+          <img src="https://via.placeholder.com/500x600.png?text=Tote+Bag" alt="Placeholder Tote Bag" class="img-fluid">
+        {% endif %}
+      </div>
+      
+    </div>
+  </div>
+</section>
+{% endblock hero %}
+
+{% block content %}
+<h1 class="text-center mb-4">👜 Tote Bag Blog</h1>
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content|truncatewords:20 }}</p>
+                <a href="{% url 'post_detail' post.slug %}" class="btn btn-primary">Read More</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No tote bag posts yet. Add some from the admin panel.</p>
+    {% endfor %}
+</div>
+{% endblock %}
